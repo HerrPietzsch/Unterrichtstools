@@ -1,1 +1,295 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7fb">
+  <title>Klassen-Pinnwand</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17243b;
+      --muted: #63728a;
+      --line: #dfe6ef;
+      --blue: #315ee8;
+      --blue-dark: #2449bf;
+      --paper: #ffffff;
+      --bg: #f3f6fb;
+      --green: #17865b;
+      --red: #b42318;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 28px 18px 48px;
+      background:
+        radial-gradient(circle at 8% 0%, rgba(84, 121, 232, .11), transparent 28rem),
+        var(--bg);
+      color: var(--ink);
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .wrap { width: min(920px, 100%); margin: 0 auto; }
+    .topline {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 18px;
+      color: var(--muted);
+      font-size: .88rem;
+      font-weight: 650;
+      letter-spacing: .02em;
+    }
+    .mark {
+      display: grid;
+      width: 38px;
+      height: 38px;
+      place-items: center;
+      border-radius: 12px;
+      background: #e7edff;
+      color: var(--blue);
+      font-size: 1.2rem;
+    }
+    h1 { margin: 0; font-size: clamp(1.8rem, 4vw, 2.6rem); letter-spacing: -.04em; }
+    .subtitle { margin: 8px 0 24px; color: var(--muted); line-height: 1.55; }
+    .composer, .board {
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--paper);
+      box-shadow: 0 12px 34px rgba(27, 45, 80, .06);
+    }
+    .composer { padding: clamp(18px, 4vw, 28px); }
+    label { display: block; margin-bottom: 9px; font-size: .96rem; font-weight: 750; }
+    textarea {
+      display: block;
+      width: 100%;
+      min-height: 120px;
+      resize: vertical;
+      padding: 14px 15px;
+      border: 1px solid #cbd5e1;
+      border-radius: 13px;
+      outline: none;
+      color: var(--ink);
+      background: #fbfcfe;
+      font: inherit;
+      line-height: 1.5;
+    }
+    textarea:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(49, 94, 232, .14); }
+    .form-bottom {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 13px;
+    }
+    .hint, .counter { color: var(--muted); font-size: .84rem; }
+    .actions { display: flex; align-items: center; gap: 10px; }
+    button {
+      min-height: 44px;
+      padding: 0 17px;
+      border: 0;
+      border-radius: 11px;
+      background: var(--blue);
+      color: white;
+      font: inherit;
+      font-weight: 750;
+      cursor: pointer;
+      transition: background .15s ease, transform .15s ease;
+    }
+    button:hover { background: var(--blue-dark); }
+    button:active { transform: translateY(1px); }
+    button:disabled { opacity: .58; cursor: wait; }
+    .refresh {
+      border: 1px solid var(--line);
+      background: white;
+      color: var(--ink);
+    }
+    .refresh:hover { background: #f2f5fa; }
+    .board { margin-top: 22px; overflow: hidden; }
+    .board-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .board-head h2 { margin: 0; font-size: 1.08rem; }
+    .board-name {
+      margin-top: 5px;
+      color: var(--muted);
+      font-size: .8rem;
+    }
+    #status { min-height: 1.4em; margin: 14px 2px 0; color: var(--muted); font-size: .9rem; }
+    #status.error { color: var(--red); }
+    #status.success { color: var(--green); }
+    #posts { display: grid; gap: 0; }
+    .post {
+      padding: 19px 22px;
+      border-bottom: 1px solid var(--line);
+    }
+    .post:last-child { border-bottom: 0; }
+    .post time { display: block; margin-bottom: 8px; color: var(--muted); font-size: .8rem; }
+    .post p { margin: 0; line-height: 1.6; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty { padding: 34px 22px; color: var(--muted); text-align: center; }
+    .privacy { margin: 17px 3px 0; color: var(--muted); font-size: .82rem; line-height: 1.5; }
+    @media (max-width: 560px) {
+      body { padding: 19px 12px 32px; }
+      .board-head { align-items: flex-start; padding: 16px; }
+      .post { padding: 16px; }
+      .form-bottom { align-items: flex-start; }
+      .actions { width: 100%; }
+      .actions button { flex: 1; }
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <div class="topline"><span class="mark" aria-hidden="true">✦</span><span>UNTERRICHTSTOOLS</span></div>
+    <h1>Klassen-Pinnwand</h1>
+    <p class="subtitle">Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.</p>
 
+    <section class="composer" aria-labelledby="write-title">
+      <form id="post-form">
+        <label id="write-title" for="post-text">Dein Beitrag</label>
+        <textarea id="post-text" maxlength="500" required placeholder="Was möchtest du mit der Klasse teilen?"></textarea>
+        <div class="form-bottom">
+          <span class="counter"><span id="char-count">0</span> / 500 Zeichen</span>
+          <div class="actions">
+            <button type="submit" id="submit-button">Beitrag veröffentlichen</button>
+          </div>
+        </div>
+      </form>
+      <p id="status" role="status" aria-live="polite">Pinnwand wird geladen …</p>
+    </section>
+
+    <section class="board" aria-labelledby="board-title">
+      <div class="board-head">
+        <div>
+          <h2 id="board-title">Beiträge</h2>
+          <div class="board-name">Bereich: <span id="board-label"></span></div>
+        </div>
+        <button class="refresh" type="button" id="refresh-button">Aktualisieren</button>
+      </div>
+      <div id="posts" aria-live="polite"></div>
+    </section>
+    <p class="privacy">Bitte veröffentliche keine Namen, Kontaktdaten oder persönlichen Informationen. Beiträge sind für alle sichtbar, die diese Pinnwand öffnen.</p>
+  </main>
+
+  <script type="module">
+    import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
+
+    const SUPABASE_URL = "https://pcjjvjrywejuezcjhcku.supabase.co";
+    const SUPABASE_PUBLISHABLE_KEY = "sb_publishable_9lt0h_j7WNuQWae5C8b2bA_xKnHLItc";
+    const supabase = createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+
+    const requestedBoard = new URLSearchParams(window.location.search).get("board") || "allgemein";
+    const boardId = requestedBoard.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "allgemein";
+    const form = document.getElementById("post-form");
+    const textInput = document.getElementById("post-text");
+    const submitButton = document.getElementById("submit-button");
+    const postList = document.getElementById("posts");
+    const status = document.getElementById("status");
+    const charCount = document.getElementById("char-count");
+
+    document.getElementById("board-label").textContent = boardId;
+
+    function setStatus(message, kind) {
+      status.textContent = message;
+      status.className = kind || "";
+    }
+
+    function renderPosts(posts) {
+      postList.replaceChildren();
+      if (!posts || posts.length === 0) {
+        const empty = document.createElement("div");
+        empty.className = "empty";
+        empty.textContent = "Noch gibt es keine Beiträge. Die Pinnwand ist bereit für den ersten Gedanken.";
+        postList.append(empty);
+        return;
+      }
+
+      for (const post of posts) {
+        const article = document.createElement("article");
+        article.className = "post";
+        const time = document.createElement("time");
+        const date = new Date(post.created_at);
+        time.dateTime = date.toISOString();
+        time.textContent = new Intl.DateTimeFormat("de-DE", {
+          dateStyle: "medium",
+          timeStyle: "short"
+        }).format(date);
+        const paragraph = document.createElement("p");
+        paragraph.textContent = post.content;
+        article.append(time, paragraph);
+        postList.append(article);
+      }
+    }
+
+    async function loadPosts(showMessage) {
+      const { data, error } = await supabase
+        .from("board_posts")
+        .select("id, content, created_at")
+        .eq("board_id", boardId)
+        .order("created_at", { ascending: false })
+        .limit(100);
+
+      if (error) {
+        setStatus("Die Beiträge konnten nicht geladen werden. Bitte prüfe die Supabase-Tabelle und die Zugriffsregeln.", "error");
+        return;
+      }
+
+      renderPosts(data);
+      if (showMessage) setStatus("Die Pinnwand ist aktuell.", "success");
+      else setStatus("Beiträge werden automatisch aktualisiert.", "");
+    }
+
+    textInput.addEventListener("input", () => {
+      charCount.textContent = String(textInput.value.length);
+    });
+
+    form.addEventListener("submit", async (event) => {
+      event.preventDefault();
+      const content = textInput.value.trim();
+      if (!content) {
+        setStatus("Schreibe zuerst einen Beitrag.", "error");
+        return;
+      }
+
+      submitButton.disabled = true;
+      setStatus("Beitrag wird veröffentlicht …", "");
+      const { error } = await supabase
+        .from("board_posts")
+        .insert({ board_id: boardId, content });
+
+      submitButton.disabled = false;
+      if (error) {
+        setStatus("Der Beitrag konnte nicht gespeichert werden. Bitte prüfe die Verbindung und die Tabellenregeln.", "error");
+        return;
+      }
+
+      form.reset();
+      charCount.textContent = "0";
+      setStatus("Dein Beitrag wurde veröffentlicht.", "success");
+      await loadPosts(false);
+      textInput.focus();
+    });
+
+    document.getElementById("refresh-button").addEventListener("click", () => loadPosts(true));
+
+    loadPosts(false);
+    window.setInterval(() => loadPosts(false), 12000);
+
+    supabase
+      .channel("board-" + boardId)
+      .on("postgres_changes", {
+        event: "*",
+        schema: "public",
+        table: "board_posts",
+        filter: "board_id=eq." + boardId
+      }, () => loadPosts(false))
+      .subscribe();
+  </script>
+</body>
+</html>
