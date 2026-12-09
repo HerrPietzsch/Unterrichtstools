@@ -142,6 +142,141 @@
       .actions { width: 100%; }
       .actions button { flex: 1; }
     }
+    body.cork-wall {
+      background-color: #e8dfd1;
+      background-image: radial-gradient(rgba(103,73,45,.08) .7px, transparent .8px);
+      background-size: 8px 8px;
+      padding-bottom: 56px;
+    }
+    body.cork-wall .wrap { width: min(1180px, 100%); }
+    body.cork-wall .topline { color: #6d5947; }
+    body.cork-wall .mark { background: #f5e6c7; color: #84542e; }
+    body.cork-wall h1 { color: #342619; }
+    body.cork-wall .subtitle { color: #635849; }
+    body.cork-wall .composer {
+      position: relative;
+      margin: 20px 10px 32px;
+      border: 0;
+      border-radius: 5px;
+      background: #fffaf0;
+      box-shadow: 0 9px 22px rgba(58,38,19,.17);
+      transform: rotate(-.25deg);
+    }
+    body.cork-wall .composer::before,
+    body.cork-wall .post::before {
+      content: "";
+      position: absolute;
+      z-index: 2;
+      top: 10px;
+      right: 16px;
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 28%, #fff8 0 9%, transparent 28%), radial-gradient(circle at 50% 50%, #c83d32 0 47%, #81251e 58%, #d7d1c5 66%, #827b6e 78%, transparent 82%);
+      filter: drop-shadow(1px 3px 2px rgba(0,0,0,.25));
+    }
+    body.cork-wall .board {
+      overflow: hidden;
+      border: 10px solid #70492e;
+      border-radius: 13px;
+      background: #ad7956;
+      box-shadow: 0 18px 38px rgba(56,36,21,.24), inset 0 0 0 2px rgba(255,235,202,.28);
+    }
+    body.cork-wall .board-head {
+      padding: 18px 22px;
+      border-bottom: 2px solid rgba(75,42,23,.32);
+      background: #875b3b;
+      color: #fff8e9;
+    }
+    body.cork-wall .board-head h2 { color: #fff8e9; font-size: 1.2rem; }
+    body.cork-wall .board-name { color: #ead9c5; }
+    body.cork-wall .refresh {
+      border-color: rgba(255,255,255,.45);
+      background: #fff8e9;
+      color: #513921;
+    }
+    body.cork-wall .refresh:hover { background: #f1e4ce; }
+    body.cork-wall #posts {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+      align-items: start;
+      gap: 25px;
+      padding: clamp(18px, 3vw, 34px);
+      background-color: #ad7956;
+      background-image:
+        radial-gradient(ellipse at 16% 28%, rgba(74,42,24,.16) 0 1px, transparent 2px),
+        radial-gradient(ellipse at 73% 64%, rgba(255,230,195,.13) 0 1px, transparent 2px),
+        repeating-linear-gradient(17deg, rgba(255,255,255,.025) 0 2px, rgba(56,32,18,.025) 2px 4px);
+      background-size: 23px 27px, 31px 29px, auto;
+    }
+    body.cork-wall .post {
+      position: relative;
+      min-height: 155px;
+      padding: 30px 21px 20px;
+      border: 0;
+      border-radius: 3px;
+      background-color: #fff1b8;
+      background-image: linear-gradient(135deg, rgba(255,255,255,.5), transparent 58%);
+      box-shadow: 0 8px 16px rgba(48,29,17,.24);
+      transform: rotate(-.55deg);
+    }
+    body.cork-wall .post:nth-child(4n+2) { background-color: #e8f2d2; transform: rotate(.65deg); }
+    body.cork-wall .post:nth-child(4n+3) { background-color: #f8dfd1; transform: rotate(-.35deg); }
+    body.cork-wall .post:nth-child(4n) { background-color: #dcecf2; transform: rotate(.45deg); }
+    body.cork-wall .post::before { top: 9px; right: 50%; transform: translateX(50%); }
+    body.cork-wall .post time { margin-bottom: 11px; color: #6b604f; font-size: .79rem; }
+    body.cork-wall .post > p { color: #28251f; line-height: 1.65; }
+    body.cork-wall .empty {
+      border-radius: 4px;
+      background: #fff1b8;
+      color: #514430;
+      box-shadow: 0 7px 15px rgba(48,29,17,.2);
+    }
+    body.cork-wall .privacy { color: #615343; }
+    .comments {
+      margin-top: 20px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(72,58,39,.32);
+    }
+    .comments summary {
+      color: #37445a;
+      font-size: .9rem;
+      font-weight: 750;
+      cursor: pointer;
+      user-select: none;
+    }
+    .comments-list { display: grid; gap: 9px; margin: 12px 0; }
+    .comment-item {
+      padding: 10px 12px;
+      border-radius: 8px;
+      background: rgba(255,255,255,.67);
+      box-shadow: 0 2px 5px rgba(48,29,17,.08);
+    }
+    .comment-item time { margin: 0 0 4px; font-size: .72rem; }
+    .comment-item p { margin: 0; color: #2b2c31; line-height: 1.45; white-space: pre-wrap; overflow-wrap: anywhere; }
+    .comment-form { display: grid; gap: 8px; margin-top: 12px; }
+    .comment-form textarea {
+      min-height: 68px;
+      padding: 10px 11px;
+      border-radius: 9px;
+      background: rgba(255,255,255,.83);
+      font-size: .9rem;
+    }
+    .comment-form button {
+      justify-self: start;
+      min-height: 38px;
+      padding: 0 13px;
+      border-radius: 9px;
+      background: #315e54;
+      font-size: .86rem;
+    }
+    .comment-form button:hover { background: #24483f; }
+    .comment-status { min-height: 1.2em; color: #526351; font-size: .78rem; }
+    @media (max-width: 560px) {
+      body.cork-wall .composer { margin: 14px 0 24px; }
+      body.cork-wall .board { border-width: 6px; }
+      body.cork-wall #posts { gap: 19px; padding: 18px 13px; }
+      body.cork-wall .post { transform: none; }
+    }
   </style>
 </head>
 <body>
@@ -187,6 +322,7 @@
     const requestedBoard = new URLSearchParams(window.location.search).get("board") || "allgemein";
     const boardId = requestedBoard.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "allgemein";
     const boardConfig = boardId === "abitur2027" ? {
+      commentMode: true,
       pageTitle: "Fragen zum Abitur 2027",
       subtitle: "Welche Frage ist bei dir noch offen? Schreibe sie hier auf. Du kannst anonym posten.",
       prompt: "Deine Frage",
@@ -196,6 +332,7 @@
       submit: "Frage veröffentlichen",
       emptyText: "Noch keine Fragen. Die Pinnwand ist bereit für deinen ersten Beitrag."
     } : {
+      commentMode: false,
       pageTitle: "Klassen-Pinnwand",
       subtitle: "Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.",
       prompt: "Dein Beitrag",
@@ -212,6 +349,8 @@
     document.getElementById("board-title").textContent = boardConfig.sectionTitle;
     document.getElementById("board-label").textContent = boardConfig.label;
     document.getElementById("submit-button").textContent = boardConfig.submit;
+    if (boardConfig.commentMode) document.body.classList.add("cork-wall");
+    const COMMENT_PREFIX = "__ABITUR_COMMENT_V1__";
     const form = document.getElementById("post-form");
     const textInput = document.getElementById("post-text");
     const submitButton = document.getElementById("submit-button");
@@ -225,9 +364,40 @@
       status.className = kind || "";
     }
 
+    function parseComment(row) {
+      if (!row.content.startsWith(COMMENT_PREFIX)) return null;
+      const separator = row.content.indexOf("\n", COMMENT_PREFIX.length);
+      if (separator < 0) return null;
+      return {
+        parentId: row.content.slice(COMMENT_PREFIX.length, separator),
+        content: row.content.slice(separator + 1)
+      };
+    }
+
+    function formatDate(value) {
+      const date = new Date(value);
+      return new Intl.DateTimeFormat("de-DE", {
+        dateStyle: "medium",
+        timeStyle: "short"
+      }).format(date);
+    }
+
     function renderPosts(posts) {
       postList.replaceChildren();
-      if (!posts || posts.length === 0) {
+      const commentsByPost = new Map();
+      const topLevelPosts = [];
+
+      for (const row of posts || []) {
+        const comment = parseComment(row);
+        if (!comment) {
+          topLevelPosts.push(row);
+        } else if (boardConfig.commentMode) {
+          if (!commentsByPost.has(comment.parentId)) commentsByPost.set(comment.parentId, []);
+          commentsByPost.get(comment.parentId).push({ ...row, content: comment.content });
+        }
+      }
+
+      if (topLevelPosts.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty";
         empty.textContent = boardConfig.emptyText;
@@ -235,19 +405,79 @@
         return;
       }
 
-      for (const post of posts) {
+      for (const post of topLevelPosts) {
         const article = document.createElement("article");
         article.className = "post";
         const time = document.createElement("time");
-        const date = new Date(post.created_at);
-        time.dateTime = date.toISOString();
-        time.textContent = new Intl.DateTimeFormat("de-DE", {
-          dateStyle: "medium",
-          timeStyle: "short"
-        }).format(date);
+        time.dateTime = new Date(post.created_at).toISOString();
+        time.textContent = formatDate(post.created_at);
         const paragraph = document.createElement("p");
         paragraph.textContent = post.content;
         article.append(time, paragraph);
+
+        if (boardConfig.commentMode) {
+          const comments = (commentsByPost.get(post.id) || [])
+            .sort((a, b) => new Date(a.created_at) - new Date(b.created_at));
+          const details = document.createElement("details");
+          details.className = "comments";
+          details.dataset.postId = post.id;
+          const summary = document.createElement("summary");
+          summary.textContent = `Kommentare (${comments.length})`;
+          details.append(summary);
+
+          const list = document.createElement("div");
+          list.className = "comments-list";
+          for (const comment of comments) {
+            const item = document.createElement("div");
+            item.className = "comment-item";
+            const commentTime = document.createElement("time");
+            commentTime.dateTime = new Date(comment.created_at).toISOString();
+            commentTime.textContent = formatDate(comment.created_at);
+            const commentText = document.createElement("p");
+            commentText.textContent = comment.content;
+            item.append(commentTime, commentText);
+            list.append(item);
+          }
+          details.append(list);
+
+          const form = document.createElement("form");
+          form.className = "comment-form";
+          const input = document.createElement("textarea");
+          input.maxLength = 500;
+          input.required = true;
+          input.placeholder = "Schreibe einen Kommentar …";
+          input.setAttribute("aria-label", "Kommentar zu dieser Frage");
+          const button = document.createElement("button");
+          button.type = "submit";
+          button.textContent = "Kommentar veröffentlichen";
+          const formStatus = document.createElement("span");
+          formStatus.className = "comment-status";
+          formStatus.setAttribute("role", "status");
+          form.append(input, button, formStatus);
+          form.addEventListener("submit", async (event) => {
+            event.preventDefault();
+            const content = input.value.trim();
+            if (!content) {
+              formStatus.textContent = "Schreibe zuerst einen Kommentar.";
+              return;
+            }
+            button.disabled = true;
+            formStatus.textContent = "Kommentar wird gespeichert …";
+            const { error } = await supabase.from("board_posts").insert({
+              board_id: boardId,
+              content: COMMENT_PREFIX + post.id + "\n" + content
+            });
+            button.disabled = false;
+            if (error) {
+              formStatus.textContent = "Der Kommentar konnte nicht gespeichert werden. Bitte versuche es erneut.";
+              return;
+            }
+            formStatus.textContent = "Kommentar veröffentlicht.";
+            await loadPosts(false);
+          });
+          details.append(form);
+          article.append(details);
+        }
         postList.append(article);
       }
     }
@@ -258,7 +488,7 @@
         .select("id, content, created_at")
         .eq("board_id", boardId)
         .order("created_at", { ascending: false })
-        .limit(100);
+        .limit(1000);
 
       if (error) {
         setStatus("Die Beiträge konnten nicht geladen werden. Bitte prüfe die Supabase-Tabelle und die Zugriffsregeln.", "error");
@@ -304,7 +534,11 @@
     document.getElementById("refresh-button").addEventListener("click", () => loadPosts(true));
 
     loadPosts(false);
-    window.setInterval(() => loadPosts(false), 12000);
+    window.setInterval(() => {
+      const hasDraft = Boolean(textInput.value.trim()) ||
+        [...postList.querySelectorAll(".comment-form textarea")].some((field) => field.value.trim());
+      if (!hasDraft) loadPosts(false);
+    }, 12000);
 
     supabase
       .channel("board-" + boardId)
