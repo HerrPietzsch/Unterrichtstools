@@ -4,7 +4,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f4f7fb">
-  <title>Klassen-Pinnwand</title>
+  <title>Unterrichtstools · Pinnwand</title>
   <style>
     :root {
       color-scheme: light;
@@ -147,8 +147,8 @@
 <body>
   <main class="wrap">
     <div class="topline"><span class="mark" aria-hidden="true">✦</span><span>UNTERRICHTSTOOLS</span></div>
-    <h1>Klassen-Pinnwand</h1>
-    <p class="subtitle">Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.</p>
+    <h1 id="page-title">Klassen-Pinnwand</h1>
+    <p class="subtitle" id="page-subtitle">Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.</p>
 
     <section class="composer" aria-labelledby="write-title">
       <form id="post-form">
@@ -186,6 +186,32 @@
 
     const requestedBoard = new URLSearchParams(window.location.search).get("board") || "allgemein";
     const boardId = requestedBoard.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "allgemein";
+    const boardConfig = boardId === "abitur2027" ? {
+      pageTitle: "Fragen zum Abitur 2027",
+      subtitle: "Welche Frage ist bei dir noch offen? Schreibe sie hier auf. Du kannst anonym posten.",
+      prompt: "Deine Frage",
+      placeholder: "Zum Beispiel: Ich habe die Geschichte der EU noch nicht verstanden.",
+      sectionTitle: "Fragen aus dem Kurs",
+      label: "Abitur 2027",
+      submit: "Frage veröffentlichen",
+      emptyText: "Noch keine Fragen. Die Pinnwand ist bereit für deinen ersten Beitrag."
+    } : {
+      pageTitle: "Klassen-Pinnwand",
+      subtitle: "Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.",
+      prompt: "Dein Beitrag",
+      placeholder: "Was möchtest du mit der Klasse teilen?",
+      sectionTitle: "Beiträge",
+      label: boardId,
+      submit: "Beitrag veröffentlichen",
+      emptyText: "Noch gibt es keine Beiträge. Die Pinnwand ist bereit für den ersten Gedanken."
+    };
+    document.getElementById("page-title").textContent = boardConfig.pageTitle;
+    document.getElementById("page-subtitle").textContent = boardConfig.subtitle;
+    document.getElementById("write-title").textContent = boardConfig.prompt;
+    document.getElementById("post-text").placeholder = boardConfig.placeholder;
+    document.getElementById("board-title").textContent = boardConfig.sectionTitle;
+    document.getElementById("board-label").textContent = boardConfig.label;
+    document.getElementById("submit-button").textContent = boardConfig.submit;
     const form = document.getElementById("post-form");
     const textInput = document.getElementById("post-text");
     const submitButton = document.getElementById("submit-button");
@@ -193,7 +219,6 @@
     const status = document.getElementById("status");
     const charCount = document.getElementById("char-count");
 
-    document.getElementById("board-label").textContent = boardId;
 
     function setStatus(message, kind) {
       status.textContent = message;
@@ -205,7 +230,7 @@
       if (!posts || posts.length === 0) {
         const empty = document.createElement("div");
         empty.className = "empty";
-        empty.textContent = "Noch gibt es keine Beiträge. Die Pinnwand ist bereit für den ersten Gedanken.";
+        empty.textContent = boardConfig.emptyText;
         postList.append(empty);
         return;
       }
