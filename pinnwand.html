@@ -293,6 +293,165 @@
       body.cork-wall #posts { gap: 19px; padding: 18px 13px; }
       body.cork-wall .post { transform: none; }
     }
+      /* Padlet-inspirierter Präsentationsstil für das Abiturboard */
+    body.cork-wall {
+      min-height: 100vh;
+      color: #f8f7f4;
+      background-color: #11151d;
+      background-image:
+        linear-gradient(180deg, rgba(10,13,20,.62), rgba(10,13,20,.79)),
+        url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Tiepolo-residence-wuerzburg-africa-europe.jpg/1280px-Tiepolo-residence-wuerzburg-africa-europe.jpg");
+      background-position: center, center 38%;
+      background-size: cover, cover;
+      background-repeat: no-repeat;
+      padding-bottom: 48px;
+    }
+    body.cork-wall .wrap {
+      width: min(1380px, 100%);
+      padding: 25px clamp(18px, 3.2vw, 46px) 82px;
+    }
+    body.cork-wall .topline { color: rgba(255,255,255,.78); }
+    body.cork-wall .mark { color: #fff; background: rgba(255,255,255,.15); }
+    body.cork-wall h1 {
+      color: #fff;
+      font-size: clamp(2rem, 4vw, 3rem);
+      letter-spacing: -.035em;
+      text-shadow: 0 2px 18px rgba(0,0,0,.36);
+    }
+    body.cork-wall .subtitle {
+      max-width: 760px;
+      color: rgba(255,255,255,.86);
+      text-shadow: 0 1px 9px rgba(0,0,0,.35);
+    }
+    body.cork-wall .composer-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    body.cork-wall .composer-head h2 { margin: 0; font-size: 1.15rem; color: #203047; }
+    body.cork-wall .composer-head button {
+      min-width: 38px; min-height: 38px; padding: 0;
+      border: 1px solid #dfe4ec; border-radius: 50%;
+      background: #fff; color: #39475d; font-size: 1.4rem;
+    }
+    body.cork-wall .composer[hidden] { display: none; }
+    body.cork-wall .composer:not([hidden]) {
+      position: fixed;
+      z-index: 20;
+      right: 20px;
+      bottom: 82px;
+      width: min(430px, calc(100vw - 32px));
+      max-height: calc(100vh - 112px);
+      overflow: auto;
+      margin: 0;
+      padding: 22px;
+      border: 1px solid rgba(255,255,255,.24);
+      border-radius: 17px;
+      background: rgba(255,255,255,.97);
+      color: #17243b;
+      box-shadow: 0 18px 55px rgba(0,0,0,.38);
+      transform: none;
+    }
+    body.cork-wall .composer::before { display: none; }
+    body.cork-wall .floating-compose:not([hidden]) {
+      position: fixed;
+      z-index: 19;
+      right: 24px;
+      bottom: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 54px;
+      padding: 0 22px;
+      border: 1px solid rgba(255,255,255,.34);
+      border-radius: 999px;
+      background: #08a990;
+      color: #fff;
+      box-shadow: 0 8px 26px rgba(0,0,0,.35);
+      font-size: 1rem;
+    }
+    body.cork-wall .floating-compose:hover { background: #078b78; }
+    body.cork-wall .board {
+      overflow: visible;
+      margin: 22px 0 0;
+      border: 0;
+      border-radius: 0;
+      background: transparent;
+      box-shadow: none;
+    }
+    body.cork-wall .board-head {
+      align-items: end;
+      padding: 0 4px 10px;
+      border: 0;
+      background: transparent;
+      color: #fff;
+      text-shadow: 0 1px 8px rgba(0,0,0,.45);
+    }
+    body.cork-wall .board-head h2 { color: #fff; font-size: 1.1rem; }
+    body.cork-wall .board-name { color: rgba(255,255,255,.78); }
+    body.cork-wall .refresh {
+      border: 1px solid rgba(255,255,255,.55);
+      background: rgba(18,24,34,.5);
+      color: #fff;
+      backdrop-filter: blur(8px);
+    }
+    body.cork-wall .refresh:hover { background: rgba(255,255,255,.18); }
+    body.cork-wall #posts {
+      grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 310px));
+      justify-content: center;
+      align-items: start;
+      gap: 20px;
+      padding: 8px 4px 24px;
+      background: transparent;
+    }
+    body.cork-wall .post {
+      width: 100%;
+      min-height: 170px;
+      padding: 20px 18px 16px;
+      border: 1px solid rgba(255,255,255,.72);
+      border-radius: 13px;
+      background: #fff;
+      color: #202a3a;
+      box-shadow: 0 14px 36px rgba(0,0,0,.28);
+      transform: none;
+      transition: transform .18s ease, box-shadow .18s ease;
+    }
+    body.cork-wall .post:hover { transform: translateY(-3px); box-shadow: 0 18px 42px rgba(0,0,0,.34); }
+    body.cork-wall .post::before { display: none; }
+    body.cork-wall .post time { color: #778194; }
+    body.cork-wall .post > p { color: #202a3a; line-height: 1.55; }
+    body.cork-wall .empty {
+      justify-self: center;
+      width: min(100%, 420px);
+      border: 1px solid rgba(255,255,255,.7);
+      border-radius: 13px;
+      background: rgba(255,255,255,.96);
+      color: #39465b;
+      box-shadow: 0 14px 36px rgba(0,0,0,.25);
+    }
+    body.cork-wall .comments { border-top: 1px solid #e5e8ee; }
+    body.cork-wall .comments summary { color: #43506a; }
+    body.cork-wall .comment-item {
+      background: #f2f4f8;
+      box-shadow: none;
+    }
+    body.cork-wall .comment-item time { color: #7a8495; }
+    body.cork-wall .comment-item p { color: #28344a; }
+    body.cork-wall .comment-form button { background: #0a9f89; }
+    body.cork-wall .comment-form button:hover { background: #087c6c; }
+    body.cork-wall .privacy {
+      max-width: 860px;
+      color: rgba(255,255,255,.8);
+      text-shadow: 0 1px 8px rgba(0,0,0,.5);
+    }
+    body.cork-wall .image-credit {
+      margin: 8px 3px 0;
+      color: rgba(255,255,255,.7);
+      font-size: .72rem;
+    }
+    body.cork-wall .image-credit a { color: inherit; }
+    @media (max-width: 560px) {
+      body.cork-wall .wrap { padding: 20px 14px 76px; }
+      body.cork-wall #posts { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+      body.cork-wall .post { width: min(100%, 360px); min-height: 140px; justify-self: center; }
+      body.cork-wall .floating-compose:not([hidden]) { right: 16px; bottom: 14px; }
+    }
   </style>
 </head>
 <body>
@@ -301,7 +460,7 @@
     <h1 id="page-title">Klassen-Pinnwand</h1>
     <p class="subtitle" id="page-subtitle">Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.</p>
 
-    <section class="composer" aria-labelledby="write-title">
+    <section class="composer" id="composer" aria-labelledby="write-title"><div class="composer-head"><h2>Frage posten</h2><button type="button" id="close-compose" aria-label="Formular schließen">×</button></div>
       <form id="post-form">
         <label id="write-title" for="post-text">Dein Beitrag</label>
         <textarea id="post-text" maxlength="500" required placeholder="Was möchtest du mit der Klasse teilen?"></textarea>
@@ -326,7 +485,9 @@
       <div id="posts" aria-live="polite"></div>
     </section>
     <p class="privacy">Bitte veröffentliche keine Namen, Kontaktdaten oder persönlichen Informationen. Beiträge sind für alle sichtbar, die diese Pinnwand öffnen.</p>
+    <p class="image-credit"><a href="https://commons.wikimedia.org/wiki/File:Tiepolo-residence-wuerzburg-africa-europe.jpg" target="_blank" rel="noopener">Hintergrund: Fresko von G. B. Tiepolo in der Würzburger Residenz, Foto Myriam Thyes · CC BY-SA 4.0</a></p>
   </main>
+  <button class="floating-compose" id="open-compose" type="button" hidden>＋ Frage posten</button>
 
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -365,7 +526,28 @@
     document.getElementById("board-title").textContent = boardConfig.sectionTitle;
     document.getElementById("board-label").textContent = boardConfig.label;
     document.getElementById("submit-button").textContent = boardConfig.submit;
-    if (boardConfig.commentMode) document.body.classList.add("cork-wall");
+    const composer = document.getElementById("composer");
+    const openCompose = document.getElementById("open-compose");
+    const closeCompose = document.getElementById("close-compose");
+    if (boardConfig.commentMode) {
+      document.body.classList.add("cork-wall");
+      composer.hidden = true;
+      openCompose.hidden = false;
+    }
+    openCompose.addEventListener("click", () => {
+      composer.hidden = false;
+      textInput.focus();
+    });
+    closeCompose.addEventListener("click", () => {
+      composer.hidden = true;
+      openCompose.focus();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && boardConfig.commentMode && !composer.hidden) {
+        composer.hidden = true;
+        openCompose.focus();
+      }
+    });
     const COMMENT_PREFIX = "__ABITUR_COMMENT_V1__";
     const form = document.getElementById("post-form");
     const textInput = document.getElementById("post-text");
