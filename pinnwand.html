@@ -525,7 +525,9 @@
 
     const requestedBoard = new URLSearchParams(window.location.search).get("board") || "allgemein";
     const boardId = requestedBoard.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "allgemein";
-    const boardConfig = boardId === "abitur2027" ? {
+    const boardParams = new URLSearchParams(window.location.search);
+    const isAbiturBoard = boardId === "abitur2027";
+    const boardConfig = isAbiturBoard ? {
       commentMode: true,
       pageTitle: "Fragen zum Abitur 2027",
       subtitle: "Welche Frage ist bei dir noch offen? Schreibe sie hier auf. Du kannst anonym posten.",
@@ -536,13 +538,13 @@
       submit: "Frage veröffentlichen",
       emptyText: "Noch keine Fragen. Die Pinnwand ist bereit für deinen ersten Beitrag."
     } : {
-      commentMode: false,
-      pageTitle: "Klassen-Pinnwand",
-      subtitle: "Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.",
+      commentMode: boardParams.get("comments") === "1",
+      pageTitle: boardParams.get("title") || "Klassen-Pinnwand",
+      subtitle: boardParams.get("subtitle") || "Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.",
       prompt: "Dein Beitrag",
       placeholder: "Was möchtest du mit der Klasse teilen?",
       sectionTitle: "Beiträge",
-      label: boardId,
+      label: boardParams.get("label") || boardId,
       submit: "Beitrag veröffentlichen",
       emptyText: "Noch gibt es keine Beiträge. Die Pinnwand ist bereit für den ersten Gedanken."
     };
