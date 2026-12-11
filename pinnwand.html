@@ -548,6 +548,7 @@
       submit: "Beitrag veröffentlichen",
       emptyText: "Noch gibt es keine Beiträge. Die Pinnwand ist bereit für den ersten Gedanken."
     };
+    document.querySelector(".topline")?.remove();
     document.getElementById("page-title").textContent = boardConfig.pageTitle;
     document.getElementById("page-subtitle").textContent = boardConfig.subtitle;
     document.getElementById("write-title").textContent = boardConfig.prompt;
