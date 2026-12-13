@@ -477,12 +477,77 @@
       body.cork-wall .edge-notes { right: 12px; bottom: 72px; left: 12px; }
       body.cork-wall .edge-notes .privacy { display: none; }
     }
+
+    /* Andorra-Bild-3-Pinnwand: abgestimmtes Schwarz-Gelb-Weiß-Design. */
+    body.andorra-board {
+      --ink:#111;
+      --muted:#555;
+      --line:#222;
+      --blue:#ffce00;
+      --blue-dark:#e5b900;
+      --paper:#fff;
+      --bg:#f5f5f1;
+      --green:#116b43;
+      background:linear-gradient(#ffce00 0 8px,#f5f5f1 8px);
+      color:#111;
+    }
+    body.andorra-board .wrap { width:min(1120px,100%); padding-top:24px; }
+    body.andorra-board .return-presentation {
+      display:inline-flex; align-items:center; min-height:46px; margin:0 0 24px;
+      padding:0 16px; border:2px solid #ffce00; background:#111; color:#ffce00;
+      font-weight:850; text-decoration:none; transition:background .15s ease,color .15s ease;
+    }
+    body.andorra-board .return-presentation:hover,
+    body.andorra-board .return-presentation:focus-visible { background:#ffce00; color:#111; outline:3px solid #111; outline-offset:2px; }
+    body.andorra-board h1 { color:#111; font-size:clamp(2rem,4vw,3rem); letter-spacing:-.04em; }
+    body.andorra-board .subtitle { color:#333; font-size:1.08rem; }
+    body.andorra-board .composer,
+    body.andorra-board .board {
+      border:1px solid #111; border-radius:0; background:#fff;
+      box-shadow:6px 6px 0 rgba(17,17,17,.12);
+    }
+    body.andorra-board .composer { border-top:7px solid #ffce00; }
+    body.andorra-board label { color:#111; }
+    body.andorra-board textarea {
+      border:1px solid #555; border-radius:0; background:#fff; color:#111;
+    }
+    body.andorra-board textarea:focus { border-color:#111; box-shadow:0 0 0 3px rgba(255,206,0,.68); }
+    body.andorra-board button {
+      border:2px solid #111; border-radius:0; background:#ffce00; color:#111;
+      font-weight:850;
+    }
+    body.andorra-board button:hover { background:#111; color:#ffce00; }
+    body.andorra-board button:disabled { background:#e5e5e0; color:#555; }
+    body.andorra-board .refresh { border:1px solid #fff; background:#fff; color:#111; }
+    body.andorra-board .refresh:hover { background:#ffce00; color:#111; }
+    body.andorra-board .board { border-top:7px solid #ffce00; }
+    body.andorra-board .board-head {
+      border-bottom:0; background:#111; color:#fff;
+    }
+    body.andorra-board .board-head h2 { color:#fff; font-size:1.2rem; }
+    body.andorra-board .board-name { color:#f0f0f0; }
+    body.andorra-board #posts { gap:10px; padding:14px; background:#f0f0ec; }
+    body.andorra-board .post {
+      border:1px solid #222; border-left:7px solid #ffce00; background:#fff; color:#111;
+    }
+    body.andorra-board .post time { color:#555; }
+    body.andorra-board .post p { color:#111; }
+    body.andorra-board .empty { background:#fff; color:#333; }
+    body.andorra-board #status { color:#444; }
+    body.andorra-board #status.success { color:#116b43; }
+    body.andorra-board #status.error { color:#a51d16; }
+    body.andorra-board .privacy { color:#444; }
+    @media (max-width:560px) {
+      body.andorra-board .wrap { padding-top:18px; }
+      body.andorra-board .return-presentation { margin-bottom:18px; }
+      body.andorra-board .board-head { align-items:flex-start; }
+    }
   </style>
 </head>
 <body>
   <main class="wrap">
     <div class="topline"><span class="mark" aria-hidden="true">✦</span><span>UNTERRICHTSTOOLS</span></div>
-    <h1 id="page-title">Klassen-Pinnwand</h1>
+    <a id="return-presentation" class="return-presentation" href="#" hidden>← Zur Präsentation</a>\n    <h1 id="page-title">Klassen-Pinnwand</h1>
     <p class="subtitle" id="page-subtitle">Schreibe einen Gedanken, eine Frage oder eine Rückmeldung für die gemeinsame Pinnwand.</p>
 
     <section class="composer" id="composer" aria-labelledby="write-title"><div class="composer-head"><h2>Frage posten</h2><button type="button" id="close-compose" aria-label="Formular schließen">×</button></div>
@@ -527,6 +592,13 @@
     const boardId = requestedBoard.toLowerCase().replace(/[^a-z0-9_-]/g, "").slice(0, 40) || "allgemein";
     const boardParams = new URLSearchParams(window.location.search);
     const isAbiturBoard = boardId === "abitur2027";
+    const isAndorraBoard = boardId === "andorra-bild3-20261214";
+    if (isAndorraBoard) {
+      document.body.classList.add("andorra-board");
+      const returnLink = document.getElementById("return-presentation");
+      returnLink.href = "https://herrpietzsch.github.io/DeutschKlasse9/andorra-vorurteile.html";
+      returnLink.hidden = false;
+    }
     const boardConfig = isAbiturBoard ? {
       commentMode: true,
       pageTitle: "Fragen zum Abitur 2027",
