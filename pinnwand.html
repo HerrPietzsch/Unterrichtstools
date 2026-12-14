@@ -480,62 +480,31 @@
 
     /* Andorra-Bild-3-Pinnwand: Schwarz-Gelb-Weiß, vollflächig und atmosphärisch. */
     body.andorra-board {
-      --ink:#111;
-      --muted:#555;
-      --line:#222;
-      --blue:#ffce00;
-      --blue-dark:#e5b900;
-      --paper:#fff;
-      --bg:#111;
-      --green:#116b43;
-      min-height:100vh;
-      padding:0 0 52px;
-      color:#fff;
-      background-color:#101114;
-      background-image:
-        linear-gradient(180deg,rgba(8,10,14,.66),rgba(8,10,14,.76)),
+      --ink:#111; --muted:#555; --line:#222; --blue:#ffce00; --blue-dark:#e5b900;
+      --paper:#fff; --bg:#111; --green:#116b43;
+      min-height:100vh; padding:0 0 52px; color:#fff; background-color:#101114;
+      background-image:linear-gradient(180deg,rgba(8,10,14,.66),rgba(8,10,14,.76)),
         url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Andorra_%28RPS_02-05-2025%29_Auviny%C3%A0%2C_Sant_Juli%C3%A0_de_L%C3%B2ria.png/1280px-Andorra_%28RPS_02-05-2025%29_Auviny%C3%A0%2C_Sant_Juli%C3%A0_de_L%C3%B2ria.png");
-      background-position:center,center 56%;
-      background-size:cover,cover;
-      background-repeat:no-repeat;
-      background-attachment:fixed;
+      background-position:center,center 56%; background-size:cover,cover; background-repeat:no-repeat; background-attachment:fixed;
     }
-    body.andorra-board .wrap {
-      width:100%;
-      max-width:none;
-      margin:0;
-      padding:24px clamp(18px,3vw,56px) 50px;
-    }
+    body.andorra-board .wrap { width:100%; max-width:none; margin:0; padding:24px clamp(18px,3vw,56px) 50px; }
     body.andorra-board .return-presentation {
-      display:inline-flex; align-items:center; min-height:46px; margin:0 0 24px;
-      padding:0 16px; border:2px solid #ffce00; background:#111; color:#ffce00;
-      font-weight:850; text-decoration:none; transition:background .15s ease,color .15s ease;
+      display:inline-flex; align-items:center; min-height:46px; margin:0 0 24px; padding:0 16px;
+      border:2px solid #ffce00; background:#111; color:#ffce00; font-weight:850; text-decoration:none;
+      transition:background .15s ease,color .15s ease;
     }
     body.andorra-board .return-presentation:hover,
     body.andorra-board .return-presentation:focus-visible { background:#ffce00; color:#111; outline:3px solid #fff; outline-offset:2px; }
-    body.andorra-board h1 {
-      max-width:1100px; color:#fff; font-size:clamp(2rem,4vw,3.2rem);
-      letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.5);
-    }
-    body.andorra-board .subtitle {
-      max-width:1100px; color:#fff; font-size:clamp(1rem,1.35vw,1.2rem);
-      text-shadow:0 1px 8px rgba(0,0,0,.65);
-    }
-    body.andorra-board .composer,
-    body.andorra-board .board {
-      width:100%; border:1px solid #111; border-radius:0; background:#fff; color:#111;
-      box-shadow:0 12px 30px rgba(0,0,0,.28);
+    body.andorra-board h1 { max-width:1100px; color:#fff; font-size:clamp(2rem,4vw,3.2rem); letter-spacing:-.04em; text-shadow:0 2px 12px rgba(0,0,0,.5); }
+    body.andorra-board .subtitle { max-width:1100px; color:#fff; font-size:clamp(1rem,1.35vw,1.2rem); text-shadow:0 1px 8px rgba(0,0,0,.65); }
+    body.andorra-board .composer, body.andorra-board .board {
+      width:100%; border:1px solid #111; border-radius:0; background:#fff; color:#111; box-shadow:0 12px 30px rgba(0,0,0,.28);
     }
     body.andorra-board .composer { border-top:7px solid #ffce00; }
     body.andorra-board label { color:#111; }
-    body.andorra-board textarea {
-      border:1px solid #555; border-radius:0; background:#fff; color:#111;
-    }
+    body.andorra-board textarea { border:1px solid #555; border-radius:0; background:#fff; color:#111; }
     body.andorra-board textarea:focus { border-color:#111; box-shadow:0 0 0 3px rgba(255,206,0,.68); }
-    body.andorra-board button {
-      border:2px solid #111; border-radius:0; background:#ffce00; color:#111;
-      font-weight:850;
-    }
+    body.andorra-board button { border:2px solid #111; border-radius:0; background:#ffce00; color:#111; font-weight:850; }
     body.andorra-board button:hover { background:#111; color:#ffce00; }
     body.andorra-board button:disabled { background:#e5e5e0; color:#555; }
     body.andorra-board .refresh { border:1px solid #fff; background:#fff; color:#111; }
@@ -545,24 +514,97 @@
     body.andorra-board .board-head h2 { color:#fff; font-size:1.2rem; }
     body.andorra-board .board-name { color:#f0f0f0; }
     body.andorra-board #posts { gap:10px; padding:16px; background:#f0f0ec; }
-    body.andorra-board .post {
-      border:1px solid #222; border-left:7px solid #ffce00; background:#fff; color:#111;
-    }
+    body.andorra-board .post { border:1px solid #222; border-left:7px solid #ffce00; background:#fff; color:#111; }
     body.andorra-board .post time { color:#555; }
     body.andorra-board .post p { color:#111; }
     body.andorra-board .empty { background:#fff; color:#333; }
     body.andorra-board #status { color:#444; }
     body.andorra-board #status.success { color:#116b43; }
     body.andorra-board #status.error { color:#a51d16; }
-    body.andorra-board .privacy,
-    body.andorra-board .andorra-credit { color:#fff; text-shadow:0 1px 7px rgba(0,0,0,.65); }
+    body.andorra-board .privacy, body.andorra-board .andorra-credit { color:#fff; text-shadow:0 1px 7px rgba(0,0,0,.65); }
     body.andorra-board .image-credit { display:none; }
     body.andorra-board .andorra-credit a { color:#ffce00; }
-    @media (max-width:560px) {
+
+    body.andorra-embed { height:100vh; min-height:100vh; overflow:hidden; padding:0; color:#1e1713; background:#9f6544; }
+    body.andorra-embed .wrap {
+      display:flex; flex-direction:column; gap:10px; width:100%; height:100vh; max-width:none; margin:0;
+      padding:10px 12px; overflow:hidden; background:
+        repeating-linear-gradient(18deg,rgba(255,255,255,.025) 0 2px,rgba(45,24,12,.035) 2px 4px),
+        radial-gradient(ellipse at 12% 18%,rgba(60,31,16,.20) 0 1px,transparent 2px),
+        radial-gradient(ellipse at 73% 64%,rgba(255,228,190,.16) 0 1px,transparent 2px),
+        radial-gradient(ellipse at 45% 88%,rgba(55,28,12,.14) 0 1px,transparent 2px),
+        #a96f4a;
+      background-size:auto,23px 27px,31px 29px,37px 33px,auto;
+    }
+    body.andorra-embed #page-title, body.andorra-embed #page-subtitle,
+    body.andorra-embed .return-presentation, body.andorra-embed .edge-notes { display:none !important; }
+    body.andorra-embed .board {
+      order:1; display:flex; flex:1 1 auto; flex-direction:column; min-height:0; margin:0;
+      overflow:hidden; border:8px solid #603d2b; border-radius:3px; background:#a96f4a;
+      box-shadow:0 8px 18px rgba(40,22,12,.34),inset 0 0 0 2px rgba(255,235,202,.22);
+    }
+    body.andorra-embed .board-head {
+      flex:none; padding:7px 14px; border-bottom:2px solid rgba(54,31,19,.4);
+      background:#62402d; color:#fff7e8;
+    }
+    body.andorra-embed .board-head h2 { color:#fff7e8; font-size:1rem; }
+    body.andorra-embed .board-name { margin-top:2px; color:#f0dcc7; font-size:.72rem; }
+    body.andorra-embed .refresh { min-height:34px; padding:0 12px; font-size:.82rem; }
+    body.andorra-embed #posts {
+      display:grid; flex:1 1 auto; min-height:0; overflow:auto;
+      grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));
+      align-content:start; align-items:start; gap:15px; padding:18px;
+      background:
+        repeating-linear-gradient(18deg,rgba(255,255,255,.025) 0 2px,rgba(45,24,12,.035) 2px 4px),
+        radial-gradient(ellipse at 12% 18%,rgba(60,31,16,.20) 0 1px,transparent 2px),
+        radial-gradient(ellipse at 73% 64%,rgba(255,228,190,.16) 0 1px,transparent 2px),
+        #a96f4a;
+      background-size:auto,23px 27px,31px 29px,auto;
+    }
+    body.andorra-embed .post {
+      position:relative; min-height:122px; padding:27px 17px 15px; border:0; border-radius:2px;
+      background:#fff0a8; color:#241d16; box-shadow:0 7px 12px rgba(44,25,14,.32);
+      transform:rotate(-.7deg);
+    }
+    body.andorra-embed .post:nth-child(4n+2) { background:#e6efc8; transform:rotate(.8deg); }
+    body.andorra-embed .post:nth-child(4n+3) { background:#f3d9cd; transform:rotate(-.45deg); }
+    body.andorra-embed .post:nth-child(4n) { background:#d9e8ef; transform:rotate(.55deg); }
+    body.andorra-embed .post::before {
+      content:""; position:absolute; z-index:2; top:7px; left:50%; width:13px; height:13px;
+      transform:translateX(-50%); border-radius:50%;
+      background:radial-gradient(circle at 34% 30%,#fff 0 8%,#e7d5b2 10% 22%,#bb2922 25% 60%,#7d201a 66%);
+      box-shadow:0 2px 3px rgba(0,0,0,.32);
+    }
+    body.andorra-embed .post time { margin-bottom:7px; color:#625242; font-size:.7rem; }
+    body.andorra-embed .post p { color:#241d16; line-height:1.4; font-size:clamp(.88rem,1vw,1rem); }
+    body.andorra-embed .empty {
+      width:min(440px,100%); justify-self:center; padding:16px; border:1px dashed rgba(255,246,225,.7);
+      border-radius:2px; background:rgba(255,240,168,.94); color:#2b2118;
+    }
+    body.andorra-embed .composer {
+      order:2; flex:0 0 auto; margin:0; padding:7px 12px 8px; border:0; border-top:5px solid #ffce00;
+      border-radius:0; background:#fff; color:#111; box-shadow:0 -4px 14px rgba(40,22,12,.24);
+    }
+    body.andorra-embed .composer-head { margin:0 0 4px; }
+    body.andorra-embed .composer-head h2 { margin:0; font-size:.95rem; }
+    body.andorra-embed #close-compose { display:none; }
+    body.andorra-embed label { margin:0 0 4px; font-size:.85rem; }
+    body.andorra-embed textarea { min-height:54px; max-height:72px; resize:none; padding:8px 10px; }
+    body.andorra-embed .form-bottom { margin-top:5px; }
+    body.andorra-embed .counter { font-size:.72rem; }
+    body.andorra-embed .actions button { min-height:35px; padding:0 12px; }
+    body.andorra-embed #status { min-height:1em; margin:3px 0 0; font-size:.72rem; }
+    @media(max-width:760px) {
       body.andorra-board { background-attachment:scroll; }
       body.andorra-board .wrap { padding:18px 12px 36px; }
       body.andorra-board .return-presentation { margin-bottom:18px; }
       body.andorra-board .board-head { align-items:flex-start; }
+      body.andorra-embed .wrap { gap:6px; padding:6px; }
+      body.andorra-embed .board { border-width:5px; }
+      body.andorra-embed #posts { grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:10px; padding:10px; }
+      body.andorra-embed .post { min-height:100px; padding:23px 12px 10px; }
+      body.andorra-embed .composer { padding:6px 8px; }
+      body.andorra-embed textarea { min-height:42px; }
     }
   </style>
 </head>
@@ -617,12 +659,14 @@
     const boardParams = new URLSearchParams(window.location.search);
     const isAbiturBoard = boardId === "abitur2027";
     const isAndorraBoard = boardId === "andorra-bild3-20261214";
+    const isEmbeddedBoard = boardParams.get("embed") === "1";
     if (isAndorraBoard) {
       document.body.classList.add("andorra-board");
       const returnLink = document.getElementById("return-presentation");
       returnLink.href = "https://herrpietzsch.github.io/DeutschKlasse9/andorra-vorurteile.html";
-      returnLink.hidden = false;
-      document.getElementById("andorra-image-credit").hidden = false;
+      returnLink.hidden = isEmbeddedBoard;
+      document.getElementById("andorra-image-credit").hidden = isEmbeddedBoard;
+      if (isEmbeddedBoard) document.body.classList.add("andorra-embed");
     }
     const boardConfig = isAbiturBoard ? {
       commentMode: true,
