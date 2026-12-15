@@ -25,17 +25,6 @@
     .submit:disabled{opacity:.55;cursor:default}
     .status{min-height:1.6em;margin:8px 0 0;font-size:.92rem;font-weight:700}
     .status.error{color:#a51d16}.status.success{color:#116b43}
-    .results{margin-top:20px}
-    .results-head{display:flex;align-items:end;justify-content:space-between;gap:12px;margin-bottom:12px}
-    .results h2{margin:0;font-size:1.25rem}
-    .total{font-weight:850}
-    .track{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:8px;min-height:260px;padding:18px 10px 12px;border:1px solid #d5d5cf;border-bottom:5px solid #111;background:linear-gradient(#fff,#f8f8f4)}
-    .column{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-width:0}
-    .dots{display:flex;flex-direction:column-reverse;align-items:center;gap:5px;max-height:205px;overflow:hidden}
-    .dot{width:17px;height:17px;border:2px solid #111;border-radius:50%;background:#ffce00;box-shadow:0 2px 5px rgba(0,0,0,.24)}
-    .more{font-size:.72rem;font-weight:800}
-    .axis{font-size:1rem;font-weight:950}
-    .empty{grid-column:1/-1;align-self:center;justify-self:center;max-width:560px;padding:13px 18px;border:1px dashed #888;background:#fff;text-align:center}
     .privacy{margin:14px 0 0;color:#555;font-size:.83rem}
     body.embed{min-height:0;background-color:#17191d;background-image:linear-gradient(180deg,rgba(8,10,14,.34),rgba(8,10,14,.48)),url("https://upload.wikimedia.org/wikipedia/commons/thumb/3/3b/Andorra_%28RPS_02-05-2025%29_Auviny%C3%A0%2C_Sant_Juli%C3%A0_de_L%C3%B2ria.png/1280px-Andorra_%28RPS_02-05-2025%2C_Sant_Juli%C3%A0_de_L%C3%B2ria.png");background-position:center,center 56%;background-size:cover,cover}
     body.embed .wrap{width:100%;padding:12px}
@@ -47,12 +36,6 @@
     body.embed .selected{margin:6px 0 0;font-size:.85rem}
     body.embed .submit{min-height:38px;margin-top:6px;font-size:.88rem}
     body.embed .status{min-height:1.2em;margin:5px 0 0;font-size:.76rem}
-    body.embed .results{margin-top:10px}
-    body.embed .results h2{font-size:.95rem}
-    body.embed .track{min-height:150px;padding:10px 5px 7px}
-    body.embed .dots{max-height:105px;gap:3px}
-    body.embed .dot{width:11px;height:11px;border-width:1px}
-    body.embed .axis{font-size:1rem}
     body.embed .privacy{margin:8px 0 0;font-size:.78rem}
     @media(max-width:560px){
       .wrap{padding:16px 12px 24px}
@@ -60,8 +43,6 @@
       .values{gap:3px}
       .value{min-height:54px;font-size:1.1rem}
       .scale-labels{font-size:.86rem}
-      .track{min-height:200px}
-      .dot{width:12px;height:12px}
       body.embed .wrap{padding:7px}
       body.embed .panel{padding:8px}
       body.embed .value{min-height:42px;font-size:.96rem}
@@ -73,7 +54,7 @@
   <main class="wrap">
     <p class="kicker">Deutsch 9 · Max Frisch · Andorra</p>
     <h1>Digitale Skalierung</h1>
-    <p class="lead">Setze deine Position auf der Skala. Die Einträge erscheinen ohne Namen als Punkte für die ganze Klasse.</p>
+    <p class="lead">Setze deine Position auf der Skala und trage sie anonym ein.</p>
     <section class="panel" aria-labelledby="question">
       <h2 id="question">Eure Eltern verbieten euch den Umgang mit der Person, die ihr liebt, weil sie Ausländerin bzw. Nazi ist. Könntet ihr diese Entscheidung nachvollziehen?</h2>
       <div class="scale-labels"><span>1 · überhaupt nicht</span><span>10 · vollständig</span></div>
@@ -91,13 +72,9 @@
       </div>
       <p class="selected" aria-live="polite">Deine Auswahl: <span id="selected-value">—</span></p>
       <button class="submit" id="submit-vote" type="button" disabled>Position eintragen</button>
-      <p class="status" id="status" role="status" aria-live="polite">Skala wird geladen …</p>
+      <p class="status" id="status" role="status" aria-live="polite">Wähle eine Zahl aus und trage deine Position ein.</p>
     </section>
-    <section class="results" aria-labelledby="results-title">
-      <div class="results-head"><h2 id="results-title">Positionen der Klasse</h2><span class="total" id="total">0 Einträge</span></div>
-      <div class="track" id="track" aria-live="polite"></div>
-      <p class="privacy">Die Einträge sind anonym. Trage keine Namen oder persönlichen Angaben ein.</p>
-    </section>
+    <p class="privacy">Die Einträge sind anonym. Trage keine Namen oder persönlichen Angaben ein.</p>
   </main>
   <script type="module">
     import { createClient } from "https://esm.sh/@supabase/supabase-js@2";
@@ -123,55 +100,7 @@
       submit.disabled = false;
       valueButtons.forEach(item => item.setAttribute("aria-pressed", String(item === button)));
     }));
-    function render(votes) {
-      const counts = Array(11).fill(0);
-      votes.forEach(vote => {
-        const match = /^Skala: (10|[1-9])$/.exec(vote.content || "");
-        if (match) counts[Number(match[1])]++;
-      });
-      const track = document.getElementById("track");
-      track.replaceChildren();
-      const total = counts.reduce((sum,n)=>sum+n,0);
-      document.getElementById("total").textContent = total + (total === 1 ? " Eintrag" : " Einträge");
-      if (!total) {
-        const empty = document.createElement("div");
-        empty.className = "empty";
-        empty.textContent = "Noch keine Positionen eingetragen.";
-        track.append(empty);
-        return;
-      }
-      for (let value=1; value<=10; value++) {
-        const column = document.createElement("div");
-        column.className = "column";
-        const dots = document.createElement("div");
-        dots.className = "dots";
-        const shown = Math.min(counts[value], 35);
-        for (let i=0; i<shown; i++) {
-          const dot = document.createElement("span");
-          dot.className = "dot";
-          dot.setAttribute("aria-hidden", "true");
-          dots.append(dot);
-        }
-        if (counts[value] > shown) {
-          const more = document.createElement("span");
-          more.className = "more";
-          more.textContent = "+" + (counts[value]-shown);
-          dots.append(more);
-        }
-        const axis = document.createElement("span");
-        axis.className = "axis";
-        axis.textContent = String(value);
-        column.append(dots,axis);
-        column.setAttribute("aria-label", value + ": " + counts[value] + " Stimmen");
-        track.append(column);
-      }
-    }
-    async function loadVotes() {
-      const {data,error} = await supabase.from("board_posts").select("content").eq("board_id",boardId).order("created_at",{ascending:true}).limit(1500);
-      if (error) { status.textContent = "Die Skala ist gerade nicht erreichbar. Bitte Seite neu laden."; status.classList.add("error"); return; }
-      render(data || []);
-      if (!locked) status.textContent = "Wähle eine Zahl aus und trage deine Position ein.";
-    }
+
     submit.addEventListener("click", async () => {
       if (locked || choice < 1 || choice > 10) return;
       submit.disabled = true;
@@ -183,11 +112,7 @@
       status.textContent = "Danke. Deine Position ist eingetragen.";
       status.className = "status success";
       valueButtons.forEach(button => button.disabled = true);
-      await loadVotes();
     });
-    await loadVotes();
-    supabase.channel("scale-" + boardId).on("postgres_changes",{event:"*",schema:"public",table:"board_posts",filter:"board_id=eq." + boardId},loadVotes).subscribe();
-    window.setInterval(loadVotes,12000);
   </script>
 </body>
 </html>
